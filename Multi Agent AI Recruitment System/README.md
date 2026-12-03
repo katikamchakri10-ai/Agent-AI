@@ -1,135 +1,159 @@
-Multi-Agent AI Recruitment System
+# 🤖 Multi-Agent AI Recruitment System
 
-Intelligent Resume Parsing and Job Matching
+An AI-powered recruitment automation system built using **n8n, OpenAI GPT-4.1, and AI Agents**. The system automatically extracts information from candidate resumes, evaluates candidates against job requirements, calculates matching scores, and sends automated recruitment emails.
 
-📌 Project Overview
+## 🚀 Project Overview
 
-The Multi-Agent AI Recruitment System is an AI-powered recruitment automation solution built using n8n, AI Agents, and OpenAI.
+This project automates the initial resume screening and candidate evaluation process using two AI agents.
 
-The system automates the initial resume screening process by extracting candidate information, evaluating technical skills and completed projects against an Agent AI Developer job description, calculating a matching score, and sending automated email notifications.
+Candidates submit their details and resumes through an online form. The system extracts resume information, analyzes candidate qualifications, matches their skills and projects with the job description, and categorizes candidates based on their evaluation scores.
 
-It uses two specialized AI agents to make the recruitment screening process faster and more organized.
+## 🏗️ System Architecture
 
-🏗️ System Architecture
-
-The following diagram illustrates the complete workflow of the recruitment system.
-
+```mermaid
 flowchart TD
-    A["Candidate Submits Form"] --> B["Upload Resume PDF"]
+    A["Candidate Recruitment Form"] --> B["PDF Resume Upload"]
     B --> C["Extract from File"]
     C --> D["Resume Parser Agent"]
-    D --> E["Structured Candidate Data JSON"]
-    E --> F["Job Matching Agent"]
-    G["Agent AI Developer Job Description"] --> F
-    F --> H["Evaluate Skills, Projects and Education"]
-    H --> I["Calculate Matching Score / 100"]
-    I --> J{"Screening Result"}
-    J -->|Above 80| K["Qualified"]
-    J -->|60 to 80| L["Under Evaluation"]
-    J -->|Below 60| M["Not Qualified"]
-    K --> N["Shortlisting Email"]
-    L --> O["Evaluation Update Email"]
-    M --> P["Application Status Email"]
+    D --> E["Structured Output Parser"]
+    E --> F["Job Matching AI Agent"]
+    F --> G["Structured Output Parser"]
+    G --> H["Candidate Matching Score"]
+    H --> I{"Switch: Score Evaluation"}
 
-🔄 Workflow Explanation
+    I -->|Above 80| J["Qualified"]
+    I -->|Above 60| K["Waiting"]
+    I -->|Below 60| L["Disqualified"]
 
-1. Form Trigger: Candidates submit their name, email, phone number, and resume in PDF format.
-2. Extract from File: Extracts text content from the uploaded PDF resume.
-3. Resume Parser Agent: Extracts and organizes candidate information into structured JSON.
-4. Job Matching Agent: Compares the candidate's skills, projects, and education with the Agent AI Developer job description.
-5. Score Calculation: Calculates the final matching score based on skills and project evaluation.
-6. Screening Result: Determines whether the candidate is qualified, under evaluation, or not qualified.
-7. Email Automation: Sends an appropriate email notification to the candidate.
+    J --> M["Shortlisted Email"]
+    K --> N["Under Review Email"]
+    L --> O["Rejection Email"]
 
-🤖 AI Agents
+    P["OpenAI GPT-4.1"] -.-> D
+    P -.-> F
+```
 
-1. Resume Parser Agent
+## ⚙️ Workflow Explanation
 
-The Resume Parser Agent extracts relevant information from the candidate's resume.
+### 1. Candidate Registration
+- Collect candidate name, email, phone number, and resume.
+- Resume is uploaded in PDF format through the n8n form trigger.
 
-Information extracted:
+### 2. Resume Extraction
+- Extract text from the uploaded PDF.
+- Pass extracted text to the Resume Parser Agent.
 
-- Candidate details
-- Programming languages
+### 3. Resume Parser Agent
+Extracts:
 - Technical skills
+- Programming languages
 - Frameworks and tools
-- Projects and descriptions
-- Education
-- Certifications
+- Completed projects
 - Work experience and internships
+- Certifications
+- Educational qualifications
 
-The extracted information is converted into structured JSON and passed to the Job Matching Agent.
+The agent returns structured JSON using the Structured Output Parser.
 
-2. Job Matching Agent
+### 4. Job Matching Agent
+Compares extracted candidate information against the configured job description.
 
-The Job Matching Agent evaluates the parsed resume against the Agent AI Developer job description.
-
-Evaluation criteria:
-
+Evaluates:
 - Required skills
 - Matched skills
 - Partially matched skills
 - Missing skills
-- Education requirements
-- Completed project relevance
-- Technical skills demonstrated through projects
+- Educational qualifications
+- Relevant projects
 
-📊 Candidate Evaluation
+### 5. Candidate Evaluation
 
-The candidate's final matching score is calculated out of 100.
+The system calculates a matching score out of 100.
 
-Evaluation Category| Maximum Score
-Skills Matching| 70
-Project Evaluation| 30
-Total| 100
+| Evaluation | Maximum Score |
+|---|---:|
+| Skills matching | 70 |
+| Project evaluation | 30 |
+| **Total** | **100** |
 
-Screening Results
+### 6. Candidate Classification
 
-Matching Score| Status| Action
-Above 80| Qualified| Shortlisting email
-60–80| Under Evaluation| Review status email
-Below 60| Not Qualified| Application status email
+The Switch node routes candidates based on their matching score.
 
-📧 Automated Email Notifications
+| Matching Score | Status |
+|---|---|
+| Above 80 | Qualified |
+| Above 60 | Waiting |
+| Below 60 | Disqualified |
 
-The system automatically sends professional email notifications based on the candidate's evaluation result.
+### 7. Automated Email Notifications
 
-- Qualified: Informs the candidate that they have been shortlisted for the next recruitment stage.
-- Under Evaluation: Informs the candidate that their application is under further review.
-- Not Qualified: Politely informs the candidate that their profile has not been shortlisted.
+- **Qualified:** Sends a shortlist confirmation email.
+- **Waiting:** Sends an application under-review email.
+- **Disqualified:** Sends an application rejection email.
 
-🛠️ Technologies Used
+## 🛠️ Technologies Used
 
 - n8n – Workflow Automation
+- Python – Programming Language (AI application ecosystem)
+- OpenAI GPT-4.1 – Large Language Model
 - AI Agents – Resume Parsing and Job Matching
-- OpenAI – Language Model
-- Structured Output Parser – Structured JSON responses
-- PDF Extraction – Resume text extraction
-- Email Automation – Candidate notifications
+- Structured Output Parser – JSON Data Extraction
+- Gmail API – Automated Email Notifications
+- PDF Extraction – Resume Text Processing
+- Mermaid – Architecture Visualization
 
-🌟 Key Features
+## 📋 Job Description Used
 
-- Automated PDF resume processing
-- Multi-agent AI architecture
-- Intelligent skill matching
-- Project-based candidate evaluation
-- Education requirement verification
-- Score-based resume screening
-- Automated candidate email notifications
+**Job Role:** Python Developer
 
-🚀 Future Enhancements
+**Required Skills:**
+- Python
+- SQL
+- Django
+- REST API
+- Problem Solving
+- Basic Data Structures and Algorithms
 
-- Support multiple job descriptions and job roles.
-- Integrate Google Sheets or a database for candidate records.
-- Generate detailed candidate evaluation reports.
-- Build a recruiter dashboard.
-- Add interview scheduling automation.
-- Support additional resume formats.
+**Educational Qualification:**
+- B.Tech / B.E in Computer Science or a related field.
 
-👨‍💻 Author
+## ✨ Key Features
 
-Chakradhar Reddy
+- Automated resume screening.
+- AI-powered resume information extraction.
+- Intelligent job and skill matching.
+- Project-based candidate evaluation.
+- Structured JSON output.
+- Automated candidate classification.
+- Personalized recruitment email notifications.
+- Reduced manual resume screening effort.
 
-B.Tech – Computer Science and Engineering (2026)
+## 🔧 Setup Instructions
 
-GitHub: [Add your GitHub profile link here]
+1. Import the workflow JSON into your n8n instance.
+2. Configure your OpenAI API credentials.
+3. Configure Gmail OAuth2 credentials.
+4. Verify the candidate registration form fields.
+5. Configure the job description and evaluation criteria.
+6. Test the workflow using sample PDF resumes.
+7. Activate the workflow after successful testing.
+
+## 🔮 Future Enhancements
+
+- Support multiple job descriptions.
+- Add candidate ranking and leaderboards.
+- Integrate Google Sheets or a recruitment database.
+- Add advanced resume matching using embeddings and RAG.
+- Build a recruitment dashboard.
+- Introduce human review before final recruitment decisions.
+
+## 👨‍💻 Project Purpose
+
+The main objective of this project is to demonstrate how Agentic AI and workflow automation can simplify recruitment processes by automating resume parsing, candidate evaluation, job matching, and communication.
+
+**Project Category:** Agentic AI | Generative AI | HR Automation | n8n Workflow Automation
+
+---
+
+**Note:** This system performs initial AI-based screening and should support, not replace, human recruitment decisions.
